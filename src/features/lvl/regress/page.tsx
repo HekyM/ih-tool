@@ -76,6 +76,7 @@ const HeroUpsert = forwardRef((props: {
 
     const [updating, setUpdating] = useState(false);
     const [hero, setHero] = useState<string|undefined>();
+    const [trans, setTranscendence] = useState(false);
     const [rank, setRank] = useState('E5');
     const [node0, setNode0] = useState(0);
     const [node1, setNode1] = useState(0);
@@ -109,7 +110,9 @@ const HeroUpsert = forwardRef((props: {
         let h: HeroLevel = {
             hero: hero,
             enabled: true,
-            trans: hero !== undefined && heroesByName[hero].faction === "Transcendence",
+            trans: hero !== undefined 
+                ? heroesByName[hero].faction === "Transcendence" 
+                : (trans || heroType === 'destiny'),
             rank: rank,
         }
         if (heroType === 'void') h.nodes = [node0, node1, node2]
@@ -121,8 +124,8 @@ const HeroUpsert = forwardRef((props: {
     const add = () => {
         props.onAdd(create())
 
-        setHero(undefined)
-        selectRank("E5")
+        //setHero(undefined)
+        //selectRank("E5")
     }
 
     const update = () => {
@@ -160,13 +163,22 @@ const HeroUpsert = forwardRef((props: {
         <div className='ihContainer' style={{padding: '0', margin: '3px 2px', backgroundColor: '#e8ce8c'}}>
         <table className='w-max'><tbody><tr>
             <td >
-                {hero && herosList.includes(hero) ? heroesByName[hero].icon('hero', {'size': 'xsm'}) : <Icon size="xsm" src={ImageSrc.hero("shards/any-puppet", 10)} />}
+                {
+                    hero && herosList.includes(hero) 
+                    ? heroesByName[hero].icon('hero', {'size': 'xsm'}) 
+                    : trans 
+                        ? <Icon size="xsm" src={ImageSrc.hero("shards/transcendence-puppet", 10)} onClick={() => {setTranscendence(false)}} className='btn-role' />
+                        : <Icon size="xsm" src={ImageSrc.hero("shards/any-puppet", 10)} onClick={() => {setTranscendence(true)}} className='btn-role' />
+                }
             </td>
             <td style={{width: '13em'}}>
-                <input name="hero" list="heroes" value={hero || ''} onChange={e => setHero(e.target.value)} style={{width: '97%', marginBottom: ".4em"}}/>
+                <input name="hero" list="heroes" value={hero || ''} onChange={e => setHero(e.target.value)} style={{width: '88%', marginBottom: ".4em"}}/>
                 <datalist id="heroes">
                     {Object.values(heroesByName).map(hero => <option key={hero.name} value={hero.name}>{hero.short || hero.name}</option>)}
-                </datalist> 
+                </datalist>
+                <FontAwesomeIcon icon={faXmark} style={{width: '5%', marginLeft: ".2em", marginBottom: "-.1em"}} className='btn-role' title='Reset'
+                    onClick={() => setHero(undefined)}
+                /> 
             </td>
             <td style={{width: '3em'}}>
                 <Dropdown autoClose={true} display='inline-block' dropdownWidth={300}
@@ -341,9 +353,9 @@ function ResourceHeader(props: {
             <th className='dataIconCell'><div><Icon size='xsm' src={ImageSrc.hero("shards/any-puppet", 9)} title={'9★ Puppet'}/></div></th>
             <th className='dataIconCell'><div><Icon size='xsm' src={ImageSrc.hero("shards/any-puppet", 10)} title={'10★ Puppet'}/></div></th>
             <th className='dataIconCell'><div><Icon size='xsm' src={ImageSrc.resources('stellar')} title={'Stellar Shards'}/></div></th>
+            <th className='dataIconCell'><div><Icon size='xsm' src={ImageSrc.resources('Crystal of Transcendence')} title={'Crystals of Transcendence'}/></div></th>
             <th className='dataIconCell'><div><Icon size='xsm' src={ImageSrc.resources('Spiritual Essence')}  title={'Spiritual Essence'}/></div></th>
             <th className='dataIconCell'><div><Icon size='xsm' src={ImageSrc.resources('Aurora Gem')} title={'Aurora Gems'}/></div></th>
-            <th className='dataIconCell'><div><Icon size='xsm' src={ImageSrc.resources('Crystal of Transcendence')} title={'Crystals of Transcendence'}/></div></th>
             <th className='dataIconCell'><div><Icon size='xsm' src={ImageSrc.resources('spiritvein shard')} title={'Spiritvein Shards'}/></div></th>
             <th></th>
         </tr>
@@ -401,9 +413,9 @@ function HeroRow(props: {
             <td style={{textAlign: 'right'}}><BigNumber value={props.cost.food9} /></td>
             <td style={{textAlign: 'right'}}><BigNumber value={props.cost.food10} /></td>
             <td style={{textAlign: 'right'}}><BigNumber value={props.cost.stellar} /></td>
+            <td style={{textAlign: 'right'}}><BigNumber value={props.cost.cot} /></td>
             <td style={{textAlign: 'right'}}><BigNumber value={props.cost.esence} /></td>
             <td style={{textAlign: 'right'}}><BigNumber value={props.cost.aurora} /></td>
-            <td style={{textAlign: 'right'}}><BigNumber value={props.cost.cot} /></td>
             <td style={{textAlign: 'right'}}><BigNumber value={props.cost.spiritvein} /></td>
             <td>
                 <FontAwesomeIcon icon={faXmark} style={{width: '1em', visibility: lockedVisibility}} className='btn-role' title='Remove Hero'
@@ -426,9 +438,9 @@ function TotalRow(props: {
             <td style={{textAlign: 'right'}}><BigNumber zero={true} value={props.cost.food9} style={{color: !props.colors ? 'inherit' : props.cost.food9 < 0 ? 'darkred' : 'darkgreen'}} /></td>
             <td style={{textAlign: 'right'}}><BigNumber zero={true} value={props.cost.food10} style={{color: !props.colors ? 'inherit' : props.cost.food10 < 0 ? 'darkred' : 'darkgreen'}} /></td>
             <td style={{textAlign: 'right'}}><BigNumber zero={true} value={props.cost.stellar} style={{color: !props.colors ? 'inherit' : props.cost.stellar < 0 ? 'darkred' : 'darkgreen'}} /></td>
+            <td style={{textAlign: 'right'}}><BigNumber zero={true} value={props.cost.cot} style={{color: !props.colors ? 'inherit' : props.cost.cot < 0 ? 'darkred' : 'darkgreen'}}/></td>
             <td style={{textAlign: 'right'}}><BigNumber zero={true} value={props.cost.esence} style={{color: !props.colors ? 'inherit' : props.cost.esence < 0 ? 'darkred' : 'darkgreen'}}/></td>
             <td style={{textAlign: 'right'}}><BigNumber zero={true} value={props.cost.aurora} style={{color: !props.colors ? 'inherit' : props.cost.aurora < 0 ? 'darkred' : 'darkgreen'}}/></td>
-            <td style={{textAlign: 'right'}}><BigNumber zero={true} value={props.cost.cot} style={{color: !props.colors ? 'inherit' : props.cost.cot < 0 ? 'darkred' : 'darkgreen'}}/></td>
             <td style={{textAlign: 'right'}}><BigNumber zero={true} value={props.cost.spiritvein} style={{color: !props.colors ? 'inherit' : props.cost.spiritvein < 0 ? 'darkred' : 'darkgreen'}}/></td>
             <td></td>
         </tr>
@@ -532,8 +544,8 @@ export function Regress() {
                     <td style={{width: '2.5em'}}></td>
                     <td style={{width: '8em'}}></td>
                     <td style={{width: '7em'}}></td>
-                    <td style={{width: '3em'}}></td>
                     <td style={{width: '7em'}}></td>
+                    <td style={{width: '3em'}}></td>
                     <td style={{width: '7em'}}></td>
                     <td style={{width: '1em'}}></td>
                 </tr>
