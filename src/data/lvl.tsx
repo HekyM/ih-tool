@@ -646,6 +646,54 @@ export const temple = [
         require: [0, 0, 0, 16, 12, 8],
         capacity: [16, 16, 16, 16, 16, 12],
     },
+    {
+        lvl: 23,
+        bonus: 11,
+        require: [0, 0, 0, 16, 14, 8],
+        capacity: [18, 18, 18, 16, 16, 12],
+    },
+    {
+        lvl: 24,
+        bonus: 11,
+        require: [0, 0, 0, 18, 14, 10],
+        capacity: [18, 18, 18, 18, 16, 12],
+    },
+    {
+        lvl: 25,
+        bonus: 12,
+        require: [0, 0, 0, 20, 16, 10],
+        capacity: [20, 20, 20, 18, 18, 14],
+    },
+    {
+        lvl: 26,
+        bonus: 12,
+        require: [0, 0, 0, 20, 16, 12],
+        capacity: [20, 20, 20, 20, 18, 14],
+    },
+    {
+        lvl: 27,
+        bonus: 13,
+        require: [0, 0, 0, 22, 18, 12],
+        capacity: [22, 22, 22, 20, 20, 16],
+    },
+    {
+        lvl: 28,
+        bonus: 13,
+        require: [0, 0, 0, 22, 18, 14],
+        capacity: [22, 22, 22, 22, 20, 16],
+    },
+    {
+        lvl: 29,
+        bonus: 14,
+        require: [0, 0, 0, 24, 20, 14],
+        capacity: [24, 24, 24, 22, 22, 16],
+    },
+    {
+        lvl: 30,
+        bonus: 15,
+        require: [0, 0, 0, 24, 20, 16],
+        capacity: [24, 24, 24, 24, 24, 18],
+    },
 ]
 
 export const star_soul = 
