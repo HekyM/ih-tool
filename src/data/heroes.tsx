@@ -25,9 +25,20 @@ export interface  HeroesData {
 
 //
 // hero: 140x140 (25)
-// shard: 158x158 (25)
+// shard: 158x158 (25)  
 
 /*
+ • [x] Leosvargen (leosvargen)
+ • [x] Priestess of the Beyond - Lethia (priestess-of-the-beyond---lethia)
+ • [x] Lethia (lethia)
+ • [x] The Darkstar Aberrant - Erskor (the-darkstar-aberrant---erskor)
+ • [x] Erskor (erskor)
+ • [x] Void Executor - Umbrion (void-executor---umbrion)
+ • [x] Umbrion (umbrion)
+ • [x] Purifying Tide - Mareia (purifying-tide---mareia)
+ • [x] Mareia (mareia)
+ • [x] Equipoise Arbiter - Oscar (equipoise-arbiter---oscar)
+ • [x] Oscar (oscar)
  * [x] Star-devouring Bloom - Madeleine
  * [x] Madeleine
  * [x] Ironcore Mecha - Basilisk
@@ -55,6 +66,19 @@ export interface  HeroesData {
 
 let _heroesData: HeroesData = {
     /* === Shadow ============================================================================================= */
+    "Lethia": {
+        "faction": "Shadow",
+        "class": "Priest",
+        "stars": [5, 6, 9, 10],
+        "elite": true,
+        "imprint": true,
+        "tenants": {
+             "1": ["Madeleine", "Vespera"],
+             "2": ["Monkey King - Sun Wukong", "Finn", "Leosvargen"],
+             "3": ["Sylvie"],
+             "4": ["Oscar"],
+        },
+    },
     "Basilisk": {
         "faction": "Shadow",
         "class": "Ranger",
@@ -62,10 +86,10 @@ let _heroesData: HeroesData = {
         "elite": true,
         "imprint": true,
         "tenants": {
-             "1": ['Williams', 'Patricia'],
+             "1": ['Williams', 'Patricia', "Umbrion"],
              "2": ['Finn', 'Betty', 'Madeleine'],
-             "3": ['Melissa'],
-             "4": ['Ignacia'],
+             "3": ['Melissa', "Leosvargen"],
+             "4": ['Ignacia', "Lethia"],
         },
     },
     "Norton Haig": {
@@ -78,7 +102,7 @@ let _heroesData: HeroesData = {
              "1": ['UniMax-3000', 'Xiahou', 'Ignacia'],
              "2": ['Luna', 'Annabelle', 'Finn'],
              "3": ['Gloria', 'Madeleine'],
-             "4": ['Amen-Ra'],
+             "4": ['Amen-Ra', "Oscar"],
         },
     },
     "Betty": {
@@ -332,6 +356,19 @@ let _heroesData: HeroesData = {
         "imprint": false,
     },  
     /* === Fortress ============================================================================================= */
+    "Leosvargen": {
+        "faction": "Fortress",
+        "class": "Ranger",
+        "stars": [5, 6, 9, 10],
+        "elite": true,
+        "imprint": true,
+        "tenants": {
+             "1": ['Williams', 'Patricia'],
+             "2": ['Vespera', 'Luna'],
+             "3": ['Ignacia'],
+             "4": ['Mareia'],
+        },
+    },
     "Madeleine": {
         "faction": "Fortress",
         "class": "Priest",
@@ -339,10 +376,10 @@ let _heroesData: HeroesData = {
         "elite": true,
         "imprint": true,
         "tenants": {
-             "1": ['Vespera', 'Melissa'],
-             "2": ['Monkey King - Sun Wukong', 'Luna'],
+             "1": ['Vespera', 'Melissa', "Erskor"],
+             "2": ['Monkey King - Sun Wukong', 'Luna', "Oscar"],
              "3": ['Yorhm Tum'],
-             "4": ['Freya'],
+             "4": ['Freya', "Leosvargen"],
         },
     },
     "Finn": {
@@ -354,8 +391,8 @@ let _heroesData: HeroesData = {
         "tenants": {
              "1": ['Onkirimaru', 'Drake', 'Vespera'],
              "2": ['Williams', 'Saja', 'Sylvie'],
-             "3": ['Aranea'],
-             "4": ['Geester'],
+             "3": ['Aranea', "Mareia"],
+             "4": ['Geester', "Umbrion"],
         },
     },
     "Luna": {
@@ -624,6 +661,19 @@ let _heroesData: HeroesData = {
         "imprint": false,
     },
     /* === Abyss ============================================================================================= */
+    "Erskor": {
+        "faction": "Abyss",
+        "class": "Warrior",
+        "stars": [5, 6, 9, 10],
+        "elite": true,
+        "imprint": true,
+        "tenants": {
+             "1": ['Monkey King - Sun Wukong', 'Norton Haig'],
+             "2": ['Madeleine', 'Williams', "Lethia"],
+             "3": ['Finn'],
+             "4": ['Basilisk'],
+        },
+    },
     "Ignacia": {
         "faction": "Abyss",
         "class": "Mage",
@@ -631,9 +681,9 @@ let _heroesData: HeroesData = {
         "elite": true,
         "imprint": true,
         "tenants": {
-             "1": ['Alikita', 'Eos'],
+             "1": ['Alikita', 'Eos', "Mareia"],
              "2": ['Yorhm Tum', 'Gaggie', 'Basilisk'],
-             "3": ['Luna'],
+             "3": ['Luna', "Lethia"],
              "4": ['Drake'],
         },
     },
@@ -902,6 +952,19 @@ let _heroesData: HeroesData = {
         "imprint": false,
     },
     /* === Forest ============================================================================================= */
+    "Mareia": {
+        "faction": "Forest",
+        "class": "Mage",
+        "stars": [5, 6, 9, 10],
+        "elite": true,
+        "imprint": true,
+        "tenants": {
+             "1": ['Alikita', 'Holmes Young', "Lethia"],
+             "2": ['Patricia', 'Sylvie', "Umbrion"],
+             "3": ['Williams'],
+             "4": ['Vespera'],
+        },
+    },
     "Sylvie": {
         "faction": "Forest",
         "class": "Warrior",
@@ -911,8 +974,8 @@ let _heroesData: HeroesData = {
         "tenants": {
              "1": ['Norton Haig', 'Gaggie', 'Madeleine'],
              "2": ['Finn', 'Geester','Vespera'],
-             "3": ['Patricia'],
-             "4": ['Yorhm Tum'],
+             "3": ['Patricia', "Umbrion"],
+             "4": ['Yorhm Tum', "Erskor"],
         },
     },
     "Melissa": {
@@ -1176,6 +1239,19 @@ let _heroesData: HeroesData = {
         "imprint": false,
     },
     /* === Dark ============================================================================================= */
+    "Umbrion": {
+        "faction": "Dark",
+        "class": "Assassin",
+        "stars": [5, 6, 9, 10],
+        "elite": true,
+        "imprint": true,
+        "tenants": {
+             "1": ['Finn', 'Luna'],
+             "2": ['Basilisk', 'Ignacia', "Erskor"],
+             "3": ['Patricia'],
+             "4": ['Madeleine'],
+        },
+    },
     "Vespera": {
         "faction": "Dark",
         "class": "Priest",
@@ -1183,9 +1259,9 @@ let _heroesData: HeroesData = {
         "elite": true,
         "imprint": true,
         "tenants": {
-            "1": ['Melissa', 'Aranea'],
+            "1": ['Melissa', 'Aranea', "Oscar"],
             "2": ['Norton Haig', 'Patricia', 'Ignacia'],
-            "3": ['Monkey King - Sun Wukong'],
+            "3": ['Monkey King - Sun Wukong', "Erskor"],
             "4": ['Gaggie']
         },
     },
@@ -1369,6 +1445,19 @@ let _heroesData: HeroesData = {
         "imprint": false,
     },
     /* === Light heroes ============================================================================================= */
+    "Oscar": {
+        "faction": "Light",
+        "class": "Mage",
+        "stars": [5, 6, 9, 10],
+        "elite": true,
+        "imprint": true,
+        "tenants": {
+             "1": ["Ignacia", "Betty", "Leosvargen"],
+             "2": ["Finn", "Yorhm Tum", "Mareia"],
+             "3": ["Gaggie"],
+             "4": ["Natalie"],
+        },
+    },
     "Monkey King - Sun Wukong": {
         "faction": "Light",
         "class": "Warrior",
@@ -1378,8 +1467,8 @@ let _heroesData: HeroesData = {
         "tenants": {
              "1": ['Gaggie', 'Onkirimaru', 'Basilisk'],
              "2": ['Melissa', 'Natasha', 'Finn'],
-             "3": ['Sherlock'],
-             "4": ['Saja'],
+             "3": ['Sherlock', "Oscar"],
+             "4": ['Saja', "Mareia"],
         },
     },
     "Yorhm Tum": {
@@ -1568,6 +1657,76 @@ let _heroesData: HeroesData = {
         "imprint": false,
     }, 
     /* === Transcendence ============================================================================================= */
+    "Priestess of the Beyond - Lethia": {
+        "faction": "Transcendence",
+        "class": "Priest",
+        "stars": [5, 6, 9, 10],
+        "elite": true,
+        "imprint": true,
+        "tenants": {
+             "1": ['Lethia', 'Umbrion'],
+             "2": ['Ironcore Mecha - Basilisk', 'Oscar'],
+             "3": ['Basilisk'],
+             "4": ['Equipoise Arbiter - Oscar'],
+        },
+        "short": "PBL",
+    },
+    "The Darkstar Aberrant - Erskor": {
+        "faction": "Transcendence",
+        "class": "Warrior",
+        "stars": [5, 6, 9, 10],
+        "elite": true,
+        "imprint": true,
+        "tenants": {
+             "1": ['Erskor', 'Mareia'],
+             "2": ['Weaver of Life - Ignacia', 'Madeleine'],
+             "3": ['Ignacia'],
+             "4": ['Void Executor - Umbrion'],
+        },
+        "short": "DAE",
+    },
+    "Void Executor - Umbrion": {
+        "faction": "Transcendence",
+        "class": "Assassin",
+        "stars": [5, 6, 9, 10],
+        "elite": true,
+        "imprint": true,
+        "tenants": {
+             "1": ["Umbrion", "Oscar"],
+             "2": ["Cosmic Speedster - Sylvie", "Mareia"],
+             "3": ["Sylvie"],
+             "4": ["Star-devouring Bloom - Madeleine"],
+        },
+        "short": "VEU",
+    },
+    "Purifying Tide - Mareia": {
+        "faction": "Transcendence",
+        "class": "Mage",
+        "stars": [5, 6, 9, 10],
+        "elite": true,
+        "imprint": true,
+        "tenants": {
+             "1": ['Mareia', 'Madeleine'],
+             "2": ['Stygian Twilight - Vespera', 'Basilisk', "Priestess of the Beyond - Lethia"],
+             "3": ['Vespera'],
+             "4": ['Weaver of Life - Ignacia'],
+        },
+        "short": "PTM",
+    },
+    "Equipoise Arbiter - Oscar": {
+        "faction": "Transcendence",
+        "class": "Mage",
+        "stars": [5, 6, 9, 10],
+        "elite": true,
+        "imprint": true,
+        "tenants": {
+             "1": ['Oscar', 'Basilisk'],
+             "2": ['King of Abysmal Sea - Norton Haig', 'Vespera'],
+             "3": ['Norton Haig'],
+             "4": ['Lady of Blossom Realm - Melissa'],
+        },
+        "short": "EAO",
+    },
     "Star-devouring Bloom - Madeleine": {
         "faction": "Transcendence",
         "class": "Priest",
@@ -1576,9 +1735,9 @@ let _heroesData: HeroesData = {
         "imprint": true,
         "tenants": {
             "1": ['Madeleine', 'Ignacia'],
-            "2": ['Count of Nightmare - Finn', 'Sylvie',],
+            "2": ['Count of Nightmare - Finn', 'Sylvie', "Purifying Tide - Mareia"],
             "3": ['Finn',],
-            "4": ['Ironcore Mecha - Basilisk',],
+            "4": ['Ironcore Mecha - Basilisk', "Priestess of the Beyond - Lethia"],
         },
         "short": "BDSM",
     },
@@ -1590,7 +1749,7 @@ let _heroesData: HeroesData = {
         "imprint": true,
         "tenants": {
             "1": ['Basilisk', 'Monkey King - Sun Wukong'],
-            "2": ['Great Sage - Sun Wukong', 'Williams',],
+            "2": ['Great Sage - Sun Wukong', 'Williams', "The Darkstar Aberrant - Erskor"],
             "3": ['Finn',],
             "4": ['Cosmic Enforcer - Luna',],
         },
@@ -1604,7 +1763,7 @@ let _heroesData: HeroesData = {
         "imprint": true,
         "tenants": {
             "1": ['Ignacia', 'Melissa'],
-            "2": ['Roseheart Fanatic - Williams', 'Natalie',],
+            "2": ['Roseheart Fanatic - Williams', 'Natalie', "Void Executor - Umbrion"],
             "3": ['Williams',],
             "4": ['Count of Nightmare - Finn',],
         },
@@ -1620,7 +1779,7 @@ let _heroesData: HeroesData = {
              "1": ['Vespera', 'Norton Haig'],
              "2": ['Therapist of Blood - Betty', 'Freya', 'Star-devouring Bloom - Madeleine'],
              "3": ['Betty'],
-             "4": ['Roseheart Fanatic - Williams'],
+             "4": ['Roseheart Fanatic - Williams', "The Darkstar Aberrant - Erskor"],
         },
         "short": "STV",
     },
@@ -1632,7 +1791,7 @@ let _heroesData: HeroesData = {
         "imprint": true,
         "tenants": {
              "1": ['Sylvie', 'Alikita'],
-             "2": ['Lady of Blossom Realm - Melissa', 'Luna'],
+             "2": ['Lady of Blossom Realm - Melissa', 'Luna', "Equipoise Arbiter - Oscar"],
              "3": ['Melissa'],
              "4": ['King of Abysmal Sea - Norton Haig'],
         },
@@ -1662,7 +1821,7 @@ let _heroesData: HeroesData = {
              "1": ['Monkey King - Sun Wukong', 'Luna'],
              "2": ['Lord of Death - Azrael', 'Alikita', 'Weaver of Life - Ignacia'],
              "3": ['Azrael'],
-             "4": ['Lord of Sparkles - Yorhm Tum'],
+             "4": ['Lord of Sparkles - Yorhm Tum', "Void Executor - Umbrion"],
         },
         "short": "GSSW",
     },
@@ -1704,7 +1863,7 @@ let _heroesData: HeroesData = {
              "1": ['Melissa', 'Annabelle'],
              "2": ['Phantom Defier - Elena', 'Waldeck', 'Count of Nightmare - Finn'],
              "3": ['Elena'],
-             "4": ['Fairy Queen - Vesa'],
+             "4": ['Fairy Queen - Vesa', "Purifying Tide - Mareia"],
         },
         "short": "LBRM",
     },
@@ -1732,7 +1891,7 @@ let _heroesData: HeroesData = {
              "1": ['Luna', 'Natalie'],
              "2": ['Lord of Sparkles - Yorhm Tum', 'Gaggie', 'Roseheart Fanatic - Williams'],
              "3": ['Yorhm Tum'],
-             "4": ['Therapist of Blood - Betty', 'Stygian Twilight - Vespera'],
+             "4": ['Therapist of Blood - Betty', 'Stygian Twilight - Vespera', "Equipoise Arbiter - Oscar"],
         },
         "short": "CEL",
     },
