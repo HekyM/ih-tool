@@ -594,13 +594,13 @@ export function Regress() {
                         <InputItem id={'stellar'} value={resources.have.bag.cost.stellar} locked={locked} onChange={(value) => dispatch(setBag({...resources.have.bag.cost, stellar: value} ))} />
                     </td>
                     <td style={{textAlign: 'right'}}>
+                        <InputItem id={'cot'} value={resources.have.bag.cost.cot} locked={locked} onChange={(value) => dispatch(setBag({...resources.have.bag.cost, cot: value} ))} />
+                    </td>
+                    <td style={{textAlign: 'right'}}>
                         <InputItem id={'esence'} value={resources.have.bag.cost.esence} locked={locked} onChange={(value) => dispatch(setBag({...resources.have.bag.cost, esence: value} ))} />
                     </td>
                     <td style={{textAlign: 'right'}}>
                         <InputItem id={'aurora'} value={resources.have.bag.cost.aurora} locked={locked} onChange={(value) => dispatch(setBag({...resources.have.bag.cost, aurora: value} ))} />
-                    </td>
-                    <td style={{textAlign: 'right'}}>
-                        <InputItem id={'cot'} value={resources.have.bag.cost.cot} locked={locked} onChange={(value) => dispatch(setBag({...resources.have.bag.cost, cot: value} ))} />
                     </td>
                     <td style={{textAlign: 'right'}}>
                         <InputItem id={'spiritvein'} value={resources.have.bag.cost.spiritvein} locked={locked} onChange={(value) => dispatch(setBag({...resources.have.bag.cost, spiritvein: value} ))} />
