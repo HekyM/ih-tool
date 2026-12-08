@@ -1,15 +1,15 @@
 {
   "files": {
     "main.css": "/ih-tool/static/css/main.500d3da5.css",
-    "main.js": "/ih-tool/static/js/main.f27d00ba.js",
+    "main.js": "/ih-tool/static/js/main.8b2b96dd.js",
     "static/js/787.1240703d.chunk.js": "/ih-tool/static/js/787.1240703d.chunk.js",
     "index.html": "/ih-tool/index.html",
     "main.500d3da5.css.map": "/ih-tool/static/css/main.500d3da5.css.map",
-    "main.f27d00ba.js.map": "/ih-tool/static/js/main.f27d00ba.js.map",
+    "main.8b2b96dd.js.map": "/ih-tool/static/js/main.8b2b96dd.js.map",
     "787.1240703d.chunk.js.map": "/ih-tool/static/js/787.1240703d.chunk.js.map"
   },
   "entrypoints": [
     "static/css/main.500d3da5.css",
-    "static/js/main.f27d00ba.js"
+    "static/js/main.8b2b96dd.js"
   ]
 }
